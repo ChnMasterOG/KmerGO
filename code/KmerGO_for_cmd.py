@@ -45,10 +45,11 @@ def Check_csv_validity(param):
         csv_f = open(param.trait_information_path, 'r')
         reader = csv.reader(csv_f)
         for row in reader:
-            if row[1] == 'trait':
+            if len(row) < 2 or row[1] == 'trait':
                 continue
             else:
                 TI_dic[row[0]] = row[1]
+        csv_f.close()
     except:
         print('Error! Can not read the CSV file!', flush=True)
         return -1
